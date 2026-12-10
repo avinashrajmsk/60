@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b1d08">
+<title>Sure60 Gurukul Karnal – Login</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="sparks"></div>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<main id="loginView" class="stage">
+  <section class="card login-card">
+    <header class="brand">
+      <div class="logo-wrap"><span class="ring"></span><img src="assets/logo.svg" alt="Sure60 Gurukul logo" class="logo"></div>
+      <h1 class="title"><span class="t1">Sure60</span> <span class="t2">Gurukul</span></h1>
+      <p class="sub"><span class="material-symbols-rounded">location_on</span>Karnal, Haryana</p>
+      <p class="shloka">विद्या ददाति विनयम्</p>
+    </header>
+
+    <div class="segmented" role="tablist" aria-label="Login type">
+      <span class="seg-indicator"></span>
+      <button role="tab" class="seg active" data-role="owner" aria-selected="true"><span class="material-symbols-rounded">admin_panel_settings</span>Owner</button>
+      <button role="tab" class="seg" data-role="staff" aria-selected="false"><span class="material-symbols-rounded">badge</span>Staff</button>
+    </div>
+
+    <form id="loginForm" autocomplete="off" novalidate>
+      <h2 id="formTitle" class="form-title">Owner Login</h2>
+      <label class="field">
+        <input id="username" type="text" placeholder=" " autocomplete="username" required>
+        <span class="label">Username</span>
+        <span class="material-symbols-rounded lead">person</span>
+      </label>
+      <label class="field">
+        <input id="password" type="password" placeholder=" " autocomplete="current-password" required>
+        <span class="label">Password</span>
+        <span class="material-symbols-rounded lead">lock</span>
+        <button type="button" class="icon-btn trail" id="togglePw" aria-label="Show password"><span class="material-symbols-rounded">visibility</span></button>
+      </label>
+      <p id="error" class="error" role="alert"></p>
+      <button type="submit" class="btn filled big ripple"><span class="material-symbols-rounded">login</span><span>Login</span></button>
+    </form>
+    <footer class="foot">© <span id="yr"></span> Sure60 Gurukul, Karnal</footer>
+  </section>
+</main>
+
+<!-- ================= DASHBOARD ================= -->
+<main id="dashView" class="stage hidden">
+  <section class="card dash-card">
+    <div class="dash-top">
+      <img src="assets/logo.svg" class="logo sm" alt="logo">
+      <div>
+        <h2 id="welcome">Welcome</h2>
+        <p id="roleChip" class="chip"></p>
+      </div>
+      <button class="btn text ripple" id="logoutBtn"><span class="material-symbols-rounded">logout</span>Logout</button>
+    </div>
+
+    <div id="ownerArea" class="hidden">
+      <button class="btn tonal big ripple" id="allowBtn"><span class="material-symbols-rounded">verified_user</span>Allow – Permissions &amp; Staff Login</button>
+      <h3 class="sect">Staff Accounts</h3>
+      <ul id="staffList" class="list"></ul>
+    </div>
+
+    <div id="staffArea" class="hidden">
+      <h3 class="sect">Aapko ye kaam allowed hain</h3>
+      <div id="myPerms" class="perm-grid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= ALLOW DIALOG ================= -->
+<div id="scrim" class="scrim hidden"></div>
+<dialog id="allowDialog" class="dialog">
+  <div class="dlg-head">
+    <span class="material-symbols-rounded big-ic">verified_user</span>
+    <h2>Allow – Staff Access</h2>
+    <p>Staff ka username, password banayein aur tick karke allow karein.</p>
+  </div>
+  <form id="staffForm" autocomplete="off">
+    <div class="two">
+      <label class="field"><input id="sUser" type="text" placeholder=" " required><span class="label">Staff Username</span><span class="material-symbols-rounded lead">person_add</span></label>
+      <label class="field"><input id="sPass" type="text" placeholder=" " required><span class="label">Staff Password</span><span class="material-symbols-rounded lead">key</span></label>
+    </div>
+    <div class="perm-head">
+      <h3>Kya allow karna hai?</h3>
+      <button type="button" class="btn text small ripple" id="selAll">Select all</button>
+    </div>
+    <div id="permGrid" class="perm-grid"></div>
+    <p id="dlgErr" class="error"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn text ripple" id="closeDlg">Cancel</button>
+      <button type="submit" class="btn filled ripple"><span class="material-symbols-rounded">check</span>Save &amp; Allow</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="snack" class="snack"></div>
+<script src="script.js"></script>
+</body>
+</html>
